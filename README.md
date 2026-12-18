@@ -31,7 +31,7 @@ cd D:/projects/my-web
 skm                 # mở menu chọn skill → chọn agent đích → xác nhận → cài
 ```
 
-Menu chọn:
+Menu chọn: nhấn **space** để tick từng mục. Nếu nhấn **Enter** khi chưa tick mục nào thì mục đang trỏ (❯) sẽ được chọn.
 
 ```
 ? Chọn skill để cài vào D:\projects\my-web

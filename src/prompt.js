@@ -55,7 +55,7 @@ export function checkbox(title, items) {
 
       const lines = [];
       lines.push(`${c.cyan('?')} ${c.bold(title)}`);
-      lines.push(c.dim(`  ↑↓ di chuyển · space chọn · a chọn tất cả · gõ để lọc · enter xác nhận · esc huỷ`));
+      lines.push(c.dim(`  ↑↓ di chuyển · space chọn · enter chọn mục đang trỏ nếu chưa tick · a chọn tất cả · gõ để lọc · enter xác nhận · esc huỷ`));
       lines.push(`  ${c.yellow('Lọc:')} ${filter}${c.dim('▏')}   ${c.dim(`${state.filter((s) => s.checked).length} đã chọn`)}`);
       let lastGroup = null;
       const page = list.slice(scroll, scroll + pageSize);
@@ -96,7 +96,13 @@ export function checkbox(title, items) {
       if (key.ctrl && key.name === 'c') { finish(null); return; }
       switch (key.name) {
         case 'escape': if (filter) { filter = ''; break; } finish(null); return;
-        case 'return': finish(state.filter((s) => s.checked).map((s) => s.value)); return;
+        case 'return': {
+          const picked = state.filter((s) => s.checked);
+          // Nothing ticked → take the highlighted item, like most CLI pickers.
+          if (!picked.length && list[cursor]) picked.push(list[cursor]);
+          finish(picked.map((s) => s.value));
+          return;
+        }
         case 'up': cursor = (cursor - 1 + list.length) % Math.max(1, list.length); break;
         case 'down': cursor = (cursor + 1) % Math.max(1, list.length); break;
         case 'pageup': cursor = Math.max(0, cursor - 10); break;

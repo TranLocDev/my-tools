@@ -123,6 +123,7 @@ async function cmdInstall(args, cfg) {
       value: s,
     })));
     if (!selected) return console.log('Đã huỷ.');
+    if (!selected.length) return console.log('Không có skill nào được chọn.');
     if (!flags.target) {
       const t = await checkbox('Cài cho agent nào?', Object.entries(TARGETS).map(([k, v]) => ({
         label: k, hint: v.label, value: k, checked: targets.includes(k),
