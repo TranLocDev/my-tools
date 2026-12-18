@@ -1,0 +1,16 @@
+{
+  "name": "my-tools",
+  "version": "1.0.0",
+  "description": "skm - Personal CLI to manage agent skill repos and install selected skills into project workspaces",
+  "type": "module",
+  "bin": {
+    "skm": "bin/skm.js"
+  },
+  "scripts": {
+    "start": "node bin/skm.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "license": "MIT"
+}
